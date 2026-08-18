@@ -1,0 +1,11 @@
+---
+description: "Contexto general del proyecto, siempre relevante"
+globs:
+alwaysApply: true
+---
+
+- Este es el mismo contenido que AGENTS.md, adaptado al formato de Cursor.
+- Cursor también lee AGENTS.md directamente (en la raíz y en subcarpetas),
+  así que esta regla es opcional: solo añádela si quieres reglas exclusivas
+  de Cursor (activación siempre/manual/por patrón) que no tengan sentido
+  en AGENTS.md.

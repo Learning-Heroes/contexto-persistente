@@ -1,0 +1,22 @@
+---
+description: "Estándares de endpoints y validación"
+globs: src/api/**/*.ts
+alwaysApply: false
+---
+
+- Valida siempre la entrada con nuestro esquema
+- Usa el formato de error estándar del proyecto
+@service-template.ts
+
+<!--
+  Anatomía de una regla de Cursor (ver slide "Cursor · anatomía"):
+  - description: por qué el agente decide aplicarla cuando "Apply Intelligently"
+  - globs: patrón de ficheros para "Apply to Specific Files"
+  - alwaysApply: true la activaría siempre, en cada chat
+
+  Sí: menos de 500 líneas, reglas pequeñas y componibles, ejemplos concretos,
+      referencias a ficheros reales (@fichero.ts) en vez de copiar su contenido.
+  No: copiar aquí la guía de estilo entera (para eso está el linter),
+      documentar comandos que el agente ya conoce, ni casos raros.
+      Añade una regla cuando veas el mismo error repetido, no antes.
+-->
