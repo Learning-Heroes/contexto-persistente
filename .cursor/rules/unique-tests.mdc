@@ -1,0 +1,49 @@
+---
+description: Cada test cubre un comportamiento único; no duplicar casos ni asserts
+globs: "**/*.{test,tests}.ts"
+alwaysApply: false
+---
+
+# Tests únicos, sin repetición
+
+Cada `it`/`test` verifica **un solo comportamiento**. Si dos tests tienen el mismo Arrange + Act + Assert (o solo cambia el wording del título), son el mismo test: quédate con uno.
+
+- No copies un test y cambies solo el input. Usa `it.each` / `test.each`.
+- No re-pruebes el mismo camino con títulos distintos (`returns user` vs `gets user by id`).
+- No asserts el mismo resultado dos veces en el mismo caso.
+- Extrae setup compartido a `beforeEach` o factories; el caso en sí debe seguir siendo único.
+- El nombre describe el escenario concreto: `shouldRejectExpiredToken`, no `shouldWork`.
+
+```typescript
+// BAD — mismo comportamiento dos veces
+it('returns the user', async () => {
+  const user = await getUser('1')
+  expect(user.id).toBe('1')
+})
+
+it('gets user by id', async () => {
+  const user = await getUser('1')
+  expect(user.id).toBe('1')
+})
+
+it('accepts active user', () => {
+  expect(isEligible({ status: 'active' })).toBe(true)
+})
+
+it('accepts another active user', () => {
+  expect(isEligible({ status: 'active' })).toBe(true)
+})
+
+// GOOD — un caso por comportamiento; inputs distintos en una tabla
+it('returns the user by id', async () => {
+  const user = await getUser('1')
+  expect(user.id).toBe('1')
+})
+
+it.each([
+  [{ status: 'active' }, true],
+  [{ status: 'banned' }, false],
+])('isEligible(%j) → %s', (input, expected) => {
+  expect(isEligible(input)).toBe(expected)
+})
+```
